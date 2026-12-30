@@ -7,7 +7,7 @@
 window.I18N = (function () {
   const en = {
     skip: "Skip to content",
-    "brand.name": "Ahmad Ghanem",
+    "brand.name": "SLP. Ahmad Ghanem",
     "brand.title": "Speech-Language Pathologist",
 
     "nav.about": "About",
@@ -32,11 +32,11 @@ window.I18N = (function () {
     "hero.trust2": "Hearing-loss rehabilitation specialist",
     "hero.trust3": "Online sessions from anywhere",
 
-    "about.photoAlt": "Ahmad Ghanem, Speech-Language Pathologist",
+    "about.photoAlt": "SLP. Ahmad Ghanem, Speech-Language Pathologist",
     "about.badgeTitle": "Head of Speech & Language Department",
     "about.badgeSub": "Syrian Hearing Center",
     "about.eyebrow": "About me",
-    "about.title": "Hello, I'm Ahmad Ghanem",
+    "about.title": "Hello, I'm SLP. Ahmad Ghanem",
     "about.p1": "I'm a speech-language pathologist with a Master's degree in Speech-Language Pathology from Aleppo University. I currently lead the Speech and Language Department at the Syrian Hearing Center, and I have more than four years of experience assessing and treating communication disorders in children, specializing in hearing-loss and cochlear-implant rehabilitation.",
     "about.p2": "I believe parents are the most important partners in therapy. That's why my online sessions are play-based and evidence-based, and I coach you to turn everyday routines into opportunities for communication. I also combine my clinical expertise with software development skills to build interactive digital tools that make learning fun for children.",
     "about.quote": "“Every voice should be heard and understood.”",
@@ -170,7 +170,7 @@ window.I18N = (function () {
     "footer.rights": "All rights reserved.",
     "footer.note": "Information on this site is for awareness and does not replace a professional assessment.",
 
-    "meta.title": "Ahmad Ghanem | Speech-Language Pathologist",
+    "meta.title": "SLP. Ahmad Ghanem | Speech-Language Pathologist",
   };
 
   const ar = {};

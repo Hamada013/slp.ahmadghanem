@@ -3,7 +3,7 @@
  * No other file needs to change.
  */
 window.SITE = {
-  name: { ar: "أحمد غانم", en: "Ahmad Ghanem" },
+  name: { ar: "أحمد غانم", en: "SLP. Ahmad Ghanem" },
   phoneDisplay: "+963 988 451 245",
   phone: "+963988451245",
   whatsapp: "963988451245", // international format, digits only
