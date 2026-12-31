@@ -1,0 +1,53 @@
+# ahmadghanem-slp.pages.dev (Cloudflare Pages) follows every push to main.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (permission: Cloudflare Pages, Edit) and CLOUDFLARE_ACCOUNT_ID.
+# Until both are there the job ends without publishing.
+name: Publish to Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check the secrets
+        id: ready
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "yes=1" >> "$GITHUB_OUTPUT"
+          else echo "::warning::Not published to Cloudflare: the two secrets are not added yet."; fi
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.yes
+      - uses: actions/setup-node@v4
+        if: steps.ready.outputs.yes
+        with:
+          node-version: 22
+      # The same public files as the GitHub address (pages.yml).
+      - name: Prepare the site
+        if: steps.ready.outputs.yes
+        run: |
+          mkdir _site
+          cp index.html telepractice.html _site/
+          cp -R dist assets js _site/
+      - name: Publish
+        if: steps.ready.outputs.yes
+        run: npx --yes wrangler@4.177.0 pages deploy _site --project-name=ahmadghanem-slp --branch=main --commit-dirty=true
+      - name: Check the public address
+        if: steps.ready.outputs.yes
+        run: |
+          for i in 1 2 3 4 5 6; do
+            sleep 10
+            if curl -sfL "https://ahmadghanem-slp.pages.dev/js/i18n.js?run=$GITHUB_RUN_ID-$i" | cmp -s - _site/js/i18n.js; then echo "Live."; exit 0; fi
+          done
+          echo "The public address still shows the old files."; exit 1
