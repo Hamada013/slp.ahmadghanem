@@ -121,7 +121,7 @@ window.I18N = (function () {
     "tp.done": "Achieved 80%",
     "tp.hTitle": "Short practice with parents between sessions",
     "tp.hText": "I send you a name and a number, and the app opens for your child only. Five minutes a day, marking each word: “right” or “once more”.",
-    "tp.appName": "Articulation practice",
+    "tp.appName": "Arabic articulation",
     "tp.enter": "Enter",
     "tp.album": "Sticker album",
     "tp.newSticker": "A new sticker after each practice",
