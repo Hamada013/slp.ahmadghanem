@@ -9,7 +9,13 @@
   <meta name="theme-color" content="#17120f" media="(prefers-color-scheme: dark)" />
   <meta property="og:title" content="اختصاصي الكلام واللغة أحمد غانم" />
   <meta property="og:description" content="لكل صوتٍ الحقّ أن يُسمَع ويُفهَم. جلسات نطق ولغة أونلاين وفحص مسحي مجاني للأطفال." />
-  <meta property="og:image" content="assets/images/logo.webp" />
+  <meta property="og:image" content="https://ahmadghanem-slp.pages.dev/assets/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ar_SY" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:url" content="https://ahmadghanem-slp.pages.dev/" />
+  <link rel="canonical" href="https://ahmadghanem-slp.pages.dev/" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/images/logo.webp" type="image/webp" />
   <link rel="apple-touch-icon" href="assets/images/logo.webp" />
@@ -32,6 +38,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="dist/styles.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"أحمد غانم","alternateName":"Ahmad Ghanem","jobTitle":"اختصاصي الكلام واللغة","url":"https://ahmadghanem-slp.pages.dev/","image":"https://ahmadghanem-slp.pages.dev/assets/images/ahmad.jpg","email":"slp.ahmadghanem@gmail.com","telephone":"+963988451245","knowsLanguage":["ar","en"],"alumniOf":{"@type":"CollegeOrUniversity","name":"جامعة حلب"},"worksFor":{"@type":"Organization","name":"المركز السوري للسمع"},"sameAs":["https://www.linkedin.com/in/slpahmadghanem"]}
+  </script>
 </head>
 
 <body class="overflow-x-hidden">
@@ -96,10 +105,11 @@
       </a>
 
       <ul class="hidden items-center gap-1 lg:flex">
-        <li><a href="#about" class="nav-link" data-i18n="nav.about">من أنا</a></li>
         <li><a href="#services" class="nav-link" data-i18n="nav.services">الخدمات</a></li>
         <li><a href="#screening" class="nav-link" data-i18n="nav.screening">الفحص المسحي</a></li>
+        <li><a href="#apps" class="nav-link" data-i18n="nav.apps">التطبيقات</a></li>
         <li><a href="telepractice.html" class="nav-link" data-i18n="nav.tele">جلسات أونلاين</a></li>
+        <li><a href="#about" class="nav-link" data-i18n="nav.about">من أنا</a></li>
         <li><a href="#faq" class="nav-link" data-i18n="nav.faq">أسئلة شائعة</a></li>
         <li><a href="#contact" class="nav-link" data-i18n="nav.contact">تواصل</a></li>
       </ul>
@@ -110,9 +120,7 @@
           <svg class="icon dark:hidden"><use href="#i-moon"/></svg>
           <svg class="icon hidden dark:block"><use href="#i-sun"/></svg>
         </button>
-        <a href="#" data-wa class="btn-primary hidden px-5 py-2.5 text-sm sm:inline-flex" target="_blank" rel="noopener">
-          <svg class="icon"><use href="#i-chat"/></svg>
-          <span data-i18n="nav.book">احجز استشارة</span>
+        <a href="#" data-wa class="btn-primary hidden px-5 py-2.5 text-sm sm:inline-flex" target="_blank" rel="noopener"><span data-i18n="nav.book">احجز استشارة</span>
         </a>
         <button type="button" id="menu-toggle" class="icon-btn lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="القائمة" data-i18n-attr="aria-label:a11y.menu">
           <svg class="icon" data-open-icon><use href="#i-menu"/></svg>
@@ -124,16 +132,15 @@
     <!-- Mobile menu -->
     <div id="mobile-menu" class="hidden border-t border-line bg-bg/95 backdrop-blur-md lg:hidden">
       <ul class="container-x flex flex-col gap-1 py-4">
-        <li><a href="#about" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.about">من أنا</a></li>
         <li><a href="#services" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.services">الخدمات</a></li>
         <li><a href="#screening" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.screening">الفحص المسحي</a></li>
+        <li><a href="#apps" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.apps">التطبيقات</a></li>
         <li><a href="telepractice.html" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.tele">جلسات أونلاين</a></li>
+        <li><a href="#about" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.about">من أنا</a></li>
         <li><a href="#faq" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.faq">أسئلة شائعة</a></li>
         <li><a href="#contact" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.contact">تواصل</a></li>
         <li class="pt-2">
-          <a href="#" data-wa class="btn-primary w-full" target="_blank" rel="noopener">
-            <svg class="icon"><use href="#i-chat"/></svg>
-            <span data-i18n="nav.book">احجز استشارة</span>
+          <a href="#" data-wa class="btn-primary w-full" target="_blank" rel="noopener"><span data-i18n="nav.book">احجز استشارة</span>
           </a>
         </li>
       </ul>
@@ -142,13 +149,13 @@
 
   <main id="main">
     <!-- ================= Hero ================= -->
-    <section id="home" class="relative isolate overflow-hidden pt-28 pb-20 sm:pt-36 lg:pb-28">
+    <section id="home" class="relative isolate overflow-hidden pt-24 pb-16 sm:pt-36 sm:pb-20 lg:pb-28">
       <!-- background decoration -->
       <div class="dot-grid absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"></div>
       <div class="anim-blob absolute -top-24 -end-24 -z-10 h-96 w-96 bg-primary-soft opacity-80 blur-2xl"></div>
       <div class="anim-blob absolute -bottom-32 -start-24 -z-10 h-[28rem] w-[28rem] bg-accent-soft opacity-80 blur-2xl [animation-delay:-5s]"></div>
 
-      <div class="container-x grid items-center gap-14 lg:grid-cols-2">
+      <div class="container-x grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
         <!-- Text -->
         <div class="text-center lg:text-start">
           <span class="eyebrow reveal" style="--d:0ms">
@@ -164,14 +171,10 @@
             أساعد طفلك على اكتشاف صوته والتعبير عن نفسه بثقة، من خلال جلسات علاج نطق ولغة أونلاين مبنية على الأدلة العلمية واللعب، وبشراكة حقيقية معكم كأهل.
           </p>
           <div class="reveal mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start" style="--d:300ms">
-            <a href="#screening" class="btn-accent text-base">
-              <svg class="icon"><use href="#i-clipboard"/></svg>
-              <span data-i18n="hero.cta1">ابدأ الفحص المجاني</span>
+            <a href="#screening" class="btn-accent text-base"><span data-i18n="hero.cta1">ابدأ الفحص المجاني</span>
             </a>
             <a href="#contact" class="btn-ghost text-base">
-              <span data-i18n="hero.cta2">تواصل معي</span>
-              <svg class="icon flip-rtl"><use href="#i-arrow"/></svg>
-            </a>
+              <span data-i18n="hero.cta2">تواصل معي</span></a>
           </div>
           <ul class="reveal mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-muted lg:justify-start" style="--d:400ms">
             <li class="flex items-center gap-2"><svg class="icon text-primary"><use href="#i-cap"/></svg><span data-i18n="hero.trust1">ماجستير علاج النطق واللغة</span></li>
@@ -181,7 +184,7 @@
         </div>
 
         <!-- Visual -->
-        <div class="reveal-scale relative mx-auto aspect-square w-full max-w-[26rem]" style="--d:200ms" aria-hidden="true">
+        <div class="reveal-scale relative mx-auto aspect-square w-full max-w-[17rem] sm:max-w-[26rem]" style="--d:200ms" aria-hidden="true">
           <!-- rotating dashed ring -->
           <svg class="anim-spin-slow absolute inset-0 h-full w-full text-mint" viewBox="0 0 400 400" fill="none">
             <circle cx="200" cy="200" r="192" stroke="currentColor" stroke-width="2" stroke-dasharray="4 14" stroke-linecap="round"/>
@@ -196,7 +199,7 @@
 
           <!-- floating speech bubbles -->
           <div class="anim-float absolute top-[4%] start-[6%] grid h-16 w-16 place-items-center rounded-2xl rounded-es-sm bg-primary text-2xl font-bold text-primary-ink shadow-lg" style="--r:-8deg">ب</div>
-          <div class="anim-float absolute top-[12%] end-[2%] grid h-14 w-14 place-items-center rounded-2xl rounded-ee-sm bg-sun text-xl font-bold text-[#3e2a20] shadow-lg" style="--r:10deg;--delay:-2s">م</div>
+          <div class="anim-float absolute top-[12%] end-[2%] grid h-14 w-14 place-items-center rounded-2xl rounded-ee-sm bg-mint text-xl font-bold text-[#0f2a22] shadow-lg" style="--r:10deg;--delay:-2s">م</div>
           <div class="anim-float absolute bottom-[8%] start-[0%] grid h-14 w-14 place-items-center rounded-2xl rounded-ss-sm bg-accent text-xl font-bold text-[#2b1a10] shadow-lg" style="--r:6deg;--delay:-4s">A</div>
           <div class="anim-float absolute bottom-[2%] end-[12%] flex items-center gap-2 rounded-2xl bg-surface px-4 py-3 shadow-xl ring-1 ring-line" style="--delay:-1s">
             <span class="wave-bars flex h-6 items-center gap-1 text-primary">
@@ -218,12 +221,73 @@
       </svg>
     </section>
 
+
+
+
+    <!-- ================= Services ================= -->
+    <section id="services" class="section relative bg-surface-2">
+      <div class="container-x">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="eyebrow reveal" data-i18n="services.eyebrow">الخدمات</span>
+          <h2 class="h-section reveal" data-i18n="services.title">كيف أستطيع مساعدة طفلك؟</h2>
+          <p class="lead reveal" data-i18n="services.text">جميع الجلسات أونلاين، وتُصمَّم خطة كل طفل بحسب احتياجاته. اضغط على أي خدمة لمعرفة المزيد.</p>
+        </div>
+        <div id="services-grid" class="mt-10 grid items-start gap-3 sm:mt-14 sm:gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
+
+        <!-- Adults -->
+        <div id="adults" class="card reveal mt-5 border-accent/40 sm:p-8">
+          <div class="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+            <div>
+              <h3 class="text-2xl font-bold" data-i18n="adults.title">جلسات للكبار أيضاً</h3>
+              <p class="mt-2 leading-relaxed text-muted" data-i18n="adults.text">تقييم وجلسات أونلاين لليافعين والبالغين، بأهداف تناسب عملك وحياتك اليومية.</p>
+              <a href="#" data-wa-adults target="_blank" rel="noopener" class="btn-accent mt-5"><span data-i18n="adults.cta">اسأل عن جلسات الكبار</span></a>
+            </div>
+            <ul id="adults-list" class="grid gap-3 sm:grid-cols-3"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Screening ================= -->
+    <section id="screening" class="section relative overflow-hidden">
+      <div class="anim-blob absolute -top-20 -start-32 h-80 w-80 bg-primary-soft opacity-70 blur-2xl" aria-hidden="true"></div>
+      <div class="anim-blob absolute -bottom-24 -end-24 h-80 w-80 bg-accent-soft opacity-80 blur-2xl [animation-delay:-6s]" aria-hidden="true"></div>
+      <div class="container-x relative">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="eyebrow reveal" data-i18n="screening.eyebrow">أداة مجانية للأهل</span>
+          <h2 class="h-section reveal" data-i18n="screening.title">فحص مسحي لنمو السمع والكلام واللغة</h2>
+          <p class="lead reveal" data-i18n="screening.text">أسئلة بسيطة مبنية على مراحل النمو التي تعتمدها الجمعية الأمريكية للنطق واللغة والسمع (ASHA)، للأطفال من الولادة حتى 5 سنوات. تستغرق 3 دقائق وتحصل على النتيجة فوراً.</p>
+        </div>
+        <div id="screening-app" class="reveal mx-auto mt-12 max-w-3xl" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= Apps and tests ================= -->
+    <section id="apps" class="section bg-surface-2">
+      <div class="container-x">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="eyebrow reveal" data-i18n="apps.eyebrow">من تصميمي</span>
+          <h2 class="h-section reveal" data-i18n="apps.title">تطبيقاتي للجلسات والبيت</h2>
+          <p class="lead reveal" data-i18n="apps.text">ألعاب عربية بالصوت والصورة صمّمتها للأطفال الذين أعمل معهم. تُفتح لطفلك بعد التقييم، ويكمل بها التدريب في البيت.</p>
+        </div>
+        <div id="apps-grid" data-fold class="mt-10 grid grid-cols-2 gap-2.5 sm:mt-14 sm:gap-4 lg:grid-cols-4"></div>
+        <div class="mt-5 text-center"><button type="button" class="btn-ghost" data-more="apps-grid" aria-expanded="false" aria-controls="apps-grid"></button></div>
+
+        <div class="mx-auto mt-16 max-w-2xl text-center">
+          <h3 class="reveal text-2xl font-bold sm:text-3xl" data-i18n="tests.title">أدوات تقييم صمّمتها بالعربية</h3>
+          <p class="lead reveal" data-i18n="tests.text">تساعدني على معرفة نقاط القوة عند طفلك وما يحتاج إلى تدريب، ومتابعة تقدّمه من زيارة إلى أخرى.</p>
+        </div>
+        <ul id="tests-list" class="mt-8 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4"></ul>
+        <p class="mx-auto mt-6 max-w-2xl text-center text-sm text-muted" data-i18n="tests.note">أدوات للاستخدام السريري مع المختص، وليست اختبارات مقنّنة.</p>
+      </div>
+    </section>
+
     <!-- ================= About ================= -->
-    <section id="about" class="section bg-surface-2">
+    <section id="about" class="section">
       <div class="container-x">
         <div class="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
           <!-- Photo -->
-          <div class="reveal-scale relative mx-auto w-full max-w-sm">
+          <div class="reveal-scale relative mx-auto w-full max-w-[17rem] sm:max-w-sm">
             <div class="absolute -inset-4 rotate-6 rounded-[2.5rem] bg-primary/15"></div>
             <div class="absolute -inset-4 -rotate-3 rounded-[2.5rem] border-2 border-dashed border-accent/60"></div>
             <img src="assets/images/ahmad.jpg" alt="اختصاصي الكلام واللغة أحمد غانم" data-i18n-attr="alt:about.photoAlt" width="640" height="640" loading="lazy" class="relative aspect-square w-full rounded-[2rem] object-cover object-[center_28%] shadow-2xl" />
@@ -249,37 +313,38 @@
         </div>
 
         <!-- Counters -->
-        <div class="mt-20 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div class="card reveal text-center" style="--d:0ms">
+        <div class="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div class="card reveal p-4 text-center sm:p-6" style="--d:0ms">
             <p class="text-4xl font-bold text-primary sm:text-5xl"><span data-count="4">0</span>+</p>
             <p class="mt-2 text-muted" data-i18n="stats.years">سنوات خبرة</p>
           </div>
-          <div class="card reveal text-center" style="--d:100ms">
+          <div class="card reveal p-4 text-center sm:p-6" style="--d:100ms">
             <p class="text-4xl font-bold text-accent-strong sm:text-5xl"><span data-count="100">0</span>+</p>
             <p class="mt-2 text-muted" data-i18n="stats.kids">طفل تابعتُ حالته</p>
           </div>
-          <div class="card reveal text-center" style="--d:200ms">
+          <div class="card reveal p-4 text-center sm:p-6" style="--d:200ms">
             <p class="text-4xl font-bold text-primary sm:text-5xl"><span data-count="2000">0</span>+</p>
             <p class="mt-2 text-muted" data-i18n="stats.sessions">جلسة علاجية</p>
           </div>
-          <div class="card reveal text-center" style="--d:300ms">
+          <div class="card reveal p-4 text-center sm:p-6" style="--d:300ms">
             <p class="text-4xl font-bold text-accent-strong sm:text-5xl"><span data-count="9">0</span></p>
             <p class="mt-2 text-muted" data-i18n="stats.courses">دورات تدريبية تخصصية</p>
           </div>
         </div>
 
         <!-- Timeline + training -->
-        <div class="mt-20 grid gap-10 lg:grid-cols-2">
+        <div class="mt-14 grid gap-10 lg:grid-cols-2">
           <div>
             <h3 class="reveal flex items-center gap-3 text-2xl font-bold">
               <span class="grid h-10 w-10 place-items-center rounded-xl bg-primary text-primary-ink"><svg class="icon"><use href="#i-briefcase"/></svg></span>
               <span data-i18n="about.journey">المسيرة المهنية والتعليمية</span>
             </h3>
-            <ol id="timeline" class="relative mt-8 space-y-8 ps-10">
+            <ol id="timeline" data-fold class="relative mt-8 space-y-8 ps-10">
               <span class="absolute start-[0.95rem] top-2 bottom-2 w-0.5 rounded bg-line" aria-hidden="true"></span>
               <span class="timeline-progress absolute start-[0.95rem] top-2 bottom-2 w-0.5 rounded bg-gradient-to-b from-primary to-accent" aria-hidden="true"></span>
               <!-- items rendered from js/content.js -->
             </ol>
+            <button type="button" class="btn-ghost mt-6" data-more="timeline" aria-expanded="false" aria-controls="timeline"></button>
           </div>
 
           <div class="space-y-6">
@@ -288,11 +353,12 @@
                 <span class="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent-strong"><svg class="icon"><use href="#i-award"/></svg></span>
                 <span data-i18n="about.training">دورات تدريبية تخصصية</span>
               </h3>
-              <ul id="training-list" class="mt-5 space-y-3"></ul>
+              <ul id="training-list" data-fold class="mt-5 space-y-3"></ul>
+              <button type="button" class="btn-ghost mt-5" data-more="training-list" aria-expanded="false" aria-controls="training-list"></button>
             </div>
             <div class="card reveal">
               <h3 class="flex items-center gap-3 text-xl font-bold">
-                <span class="grid h-10 w-10 place-items-center rounded-xl bg-sun-soft text-warn"><svg class="icon"><use href="#i-tool"/></svg></span>
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-primary-soft text-primary"><svg class="icon"><use href="#i-tool"/></svg></span>
                 <span data-i18n="about.tools">أدوات التقييم والعلاج</span>
               </h3>
               <ul id="tools-list" class="mt-5 flex flex-wrap gap-2" dir="ltr"></ul>
@@ -302,47 +368,22 @@
       </div>
     </section>
 
-    <!-- ================= Services ================= -->
-    <section id="services" class="section relative">
-      <div class="container-x">
-        <div class="mx-auto max-w-2xl text-center">
-          <span class="eyebrow reveal" data-i18n="services.eyebrow">الخدمات</span>
-          <h2 class="h-section reveal" data-i18n="services.title">كيف أستطيع مساعدة طفلك؟</h2>
-          <p class="lead reveal" data-i18n="services.text">جميع الجلسات أونلاين، وتُصمَّم خطة كل طفل بحسب احتياجاته. اضغط على أي خدمة لمعرفة المزيد.</p>
-        </div>
-        <div id="services-grid" class="mt-14 grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
-      </div>
-    </section>
-
-    <!-- ================= Screening ================= -->
-    <section id="screening" class="section relative overflow-hidden bg-surface-2">
-      <div class="anim-blob absolute -top-20 -start-32 h-80 w-80 bg-primary-soft opacity-70 blur-2xl" aria-hidden="true"></div>
-      <div class="anim-blob absolute -bottom-24 -end-24 h-80 w-80 bg-sun-soft opacity-80 blur-2xl [animation-delay:-6s]" aria-hidden="true"></div>
-      <div class="container-x relative">
-        <div class="mx-auto max-w-2xl text-center">
-          <span class="eyebrow reveal" data-i18n="screening.eyebrow">أداة مجانية للأهل</span>
-          <h2 class="h-section reveal" data-i18n="screening.title">فحص مسحي لنمو السمع والكلام واللغة</h2>
-          <p class="lead reveal" data-i18n="screening.text">أسئلة بسيطة مبنية على مراحل النمو التي تعتمدها الجمعية الأمريكية للنطق واللغة والسمع (ASHA)، للأطفال من الولادة حتى 5 سنوات. تستغرق 3 دقائق وتحصل على النتيجة فوراً.</p>
-        </div>
-        <div id="screening-app" class="reveal mx-auto mt-12 max-w-3xl" aria-live="polite"></div>
-      </div>
-    </section>
-
     <!-- Media gallery: off for now (2026-11). Its code and settings stay in js/main.js and js/config.js. -->
 
     <!-- ================= FAQ ================= -->
     <section id="faq" class="section bg-surface-2">
-      <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div class="container-x grid gap-8 lg:gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div class="lg:sticky lg:top-28 lg:self-start">
           <span class="eyebrow reveal" data-i18n="faq.eyebrow">أسئلة شائعة</span>
           <h2 class="h-section reveal" data-i18n="faq.title">أسئلة يطرحها الأهل كثيراً</h2>
           <p class="lead reveal" data-i18n="faq.text">لم تجد إجابة سؤالك؟ راسلني مباشرة وسأرد عليك بكل سرور.</p>
-          <a href="#" data-wa class="btn-primary reveal mt-8" target="_blank" rel="noopener">
-            <svg class="icon"><use href="#i-chat"/></svg>
-            <span data-i18n="faq.cta">اسألني على واتساب</span>
+          <a href="#" data-wa class="btn-primary reveal mt-8" target="_blank" rel="noopener"><span data-i18n="faq.cta">اسألني على واتساب</span>
           </a>
         </div>
-        <div id="faq-list" class="space-y-3"></div>
+        <div>
+          <div id="faq-list" data-fold class="space-y-3"></div>
+          <button type="button" class="btn-ghost mt-5" data-more="faq-list" aria-expanded="false" aria-controls="faq-list"></button>
+        </div>
       </div>
     </section>
 
@@ -355,22 +396,22 @@
           <p class="lead reveal" data-i18n="contact.text">املأ النموذج وسيفتح واتساب برسالة جاهزة، أو تواصل معي مباشرة عبر القنوات التالية.</p>
         </div>
 
-        <div class="mt-14 grid gap-6 lg:grid-cols-[0.85fr_1.15fr] [&>*]:min-w-0">
+        <div class="mt-10 grid gap-6 lg:grid-cols-[0.85fr_1.15fr] [&>*]:min-w-0">
           <!-- Info cards -->
-          <div class="space-y-4">
-            <a href="#" data-wa target="_blank" rel="noopener" class="card reveal group flex items-center gap-4 hover:-translate-y-1 hover:border-primary">
+          <div class="space-y-3">
+            <a href="#" data-wa target="_blank" rel="noopener" class="card reveal group flex items-center gap-4 p-3.5 sm:p-6 hover:-translate-y-1 hover:border-primary">
               <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-primary text-primary-ink transition group-hover:scale-110"><svg class="icon h-7 w-7"><use href="#i-chat"/></svg></span>
               <span><span class="block text-sm text-muted" data-i18n="contact.whatsapp">واتساب</span><span class="block text-lg font-bold" dir="ltr" data-site="phoneDisplay"></span></span>
             </a>
-            <a href="#" data-tel class="card reveal group flex items-center gap-4 hover:-translate-y-1 hover:border-primary" style="--d:80ms">
+            <a href="#" data-tel class="card reveal group flex items-center gap-4 p-3.5 sm:p-6 hover:-translate-y-1 hover:border-primary" style="--d:80ms">
               <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-accent text-[#2b1a10] transition group-hover:scale-110"><svg class="icon h-7 w-7"><use href="#i-phone"/></svg></span>
               <span><span class="block text-sm text-muted" data-i18n="contact.phone">الهاتف</span><span class="block text-lg font-bold" dir="ltr" data-site="phoneDisplay"></span></span>
             </a>
-            <a href="#" data-mail class="card reveal group flex items-center gap-4 hover:-translate-y-1 hover:border-primary" style="--d:160ms">
-              <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-sun text-[#3e2a20] transition group-hover:scale-110"><svg class="icon h-7 w-7"><use href="#i-mail"/></svg></span>
-              <span class="min-w-0"><span class="block text-sm text-muted" data-i18n="contact.email">البريد الإلكتروني</span><span class="block truncate text-lg font-bold" dir="ltr" data-site="email"></span></span>
+            <a href="#" data-mail class="card reveal group flex items-center gap-4 p-3.5 sm:p-6 hover:-translate-y-1 hover:border-primary" style="--d:160ms">
+              <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent-strong transition group-hover:scale-110"><svg class="icon h-7 w-7"><use href="#i-mail"/></svg></span>
+              <span class="min-w-0"><span class="block text-sm text-muted" data-i18n="contact.email">البريد الإلكتروني</span><span class="block text-[0.95rem] font-bold break-words sm:text-lg" dir="ltr" data-site="email"></span></span>
             </a>
-            <a href="#" data-linkedin target="_blank" rel="noopener" class="card reveal group flex items-center gap-4 hover:-translate-y-1 hover:border-primary" style="--d:240ms">
+            <a href="#" data-linkedin target="_blank" rel="noopener" class="card reveal group flex items-center gap-4 p-3.5 sm:p-6 hover:-translate-y-1 hover:border-primary" style="--d:240ms">
               <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary transition group-hover:scale-110"><svg class="icon h-7 w-7"><use href="#i-linkedin"/></svg></span>
               <span><span class="block text-sm text-muted">LinkedIn</span><span class="block text-lg font-bold" dir="ltr">slpahmadghanem</span></span>
             </a>
@@ -384,26 +425,28 @@
           <form id="contact-form" class="card reveal space-y-5 p-6 sm:p-8" novalidate>
             <div class="grid gap-5 sm:grid-cols-2">
               <label class="block">
-                <span class="mb-2 block font-semibold" data-i18n="form.name">اسم ولي الأمر</span>
-                <input name="name" required autocomplete="name" class="field" placeholder="الاسم" data-i18n-attr="placeholder:form.namePh" />
+                <span class="mb-2 block font-semibold" data-i18n="form.name">الاسم</span>
+                <input name="name" required autocomplete="name" class="field" placeholder="اسمك" data-i18n-attr="placeholder:form.namePh" />
               </label>
               <label class="block">
-                <span class="mb-2 block font-semibold" data-i18n="form.age">عمر الطفل</span>
+                <span class="mb-2 block font-semibold" data-i18n="form.age">عمر الطفل أو عمرك</span>
                 <input name="age" required class="field" placeholder="مثال: سنتان و4 أشهر" data-i18n-attr="placeholder:form.agePh" />
               </label>
             </div>
-            <label class="block">
-              <span class="mb-2 block font-semibold" data-i18n="form.service">نوع الاستفسار</span>
-              <select name="service" id="service-select" class="field"></select>
-            </label>
+            <div>
+              <span class="mb-2 block font-semibold" id="service-label" data-i18n="form.service">نوع الاستفسار</span>
+              <div class="pick" id="service-pick">
+                <input type="hidden" name="service" value="general" />
+                <button type="button" class="field" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="service-list" aria-labelledby="service-label service-value"><span id="service-value"></span><svg class="icon transition-transform"><use href="#i-chevron"/></svg></button>
+                <ul id="service-list" role="listbox" aria-labelledby="service-label" class="hidden"></ul>
+              </div>
+            </div>
             <label class="block">
               <span class="mb-2 block font-semibold" data-i18n="form.message">صف لنا ما يقلقك باختصار</span>
               <textarea name="message" rows="4" class="field resize-none" placeholder="مثال: طفلي يفهم ما نقوله لكنه لا يتكلم إلا كلمات قليلة..." data-i18n-attr="placeholder:form.messagePh"></textarea>
             </label>
-            <p id="form-error" class="hidden text-sm font-semibold text-alert" role="alert" data-i18n="form.error">الرجاء كتابة اسم ولي الأمر وعمر الطفل.</p>
-            <button type="submit" class="btn-primary w-full text-base">
-              <svg class="icon flip-rtl"><use href="#i-send"/></svg>
-              <span data-i18n="form.submit">أرسل عبر واتساب</span>
+            <p id="form-error" class="hidden text-sm font-semibold text-alert" role="alert" data-i18n="form.error">الرجاء كتابة الاسم والعمر.</p>
+            <button type="submit" class="btn-primary w-full text-base"><span data-i18n="form.submit">أرسل عبر واتساب</span>
             </button>
             <p class="flex items-center justify-center gap-2 text-center text-xs text-muted">
               <svg class="icon"><use href="#i-lock"/></svg>
@@ -434,10 +477,11 @@
       <div>
         <p class="font-bold" data-i18n="footer.links">روابط سريعة</p>
         <ul class="mt-4 grid grid-cols-2 gap-2 text-[#c9b5a7]">
-          <li><a href="#about" class="hover:text-white" data-i18n="nav.about">من أنا</a></li>
           <li><a href="#services" class="hover:text-white" data-i18n="nav.services">الخدمات</a></li>
           <li><a href="#screening" class="hover:text-white" data-i18n="nav.screening">الفحص المسحي</a></li>
+          <li><a href="#apps" class="hover:text-white" data-i18n="nav.apps">التطبيقات</a></li>
           <li><a href="telepractice.html" class="hover:text-white" data-i18n="nav.tele">جلسات أونلاين</a></li>
+          <li><a href="#about" class="hover:text-white" data-i18n="nav.about">من أنا</a></li>
           <li><a href="#faq" class="hover:text-white" data-i18n="nav.faq">أسئلة شائعة</a></li>
           <li><a href="#contact" class="hover:text-white" data-i18n="nav.contact">تواصل</a></li>
         </ul>

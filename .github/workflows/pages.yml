@@ -21,7 +21,7 @@ jobs:
       - name: Prepare the site
         run: |
           mkdir _site
-          cp index.html telepractice.html _site/
+          cp index.html telepractice.html 404.html robots.txt sitemap.xml _site/
           cp -R dist assets js _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

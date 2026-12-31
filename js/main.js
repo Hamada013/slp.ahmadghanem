@@ -14,6 +14,10 @@
     ask: { ar: "تواصل للاستفسار", en: "Ask about this service" },
     more: { ar: "اعرف المزيد", en: "Learn more" },
     featured: { ar: "التخصص الأساسي", en: "Core specialty" },
+    waAdults: { ar: "مرحباً أ. أحمد، أود الاستفسار عن جلسات الكبار.", en: "Hello Ahmad, I'd like to ask about sessions for adults." },
+    showMore: { ar: "عرض المزيد", en: "Show more" },
+    showLess: { ar: "عرض أقل", en: "Show less" },
+    adults: { ar: "جلسات للكبار", en: "Sessions for adults" },
     general: { ar: "استفسار عام", en: "General inquiry" },
     soon: { ar: "قريباً", en: "Coming soon" },
     soonImg: { ar: "مساحة لصورة", en: "Photo slot" },
@@ -21,7 +25,7 @@
     form: {
       hello: { ar: "مرحباً أ. أحمد،", en: "Hello Ahmad," },
       name: { ar: "الاسم", en: "Name" },
-      age: { ar: "عمر الطفل", en: "Child's age" },
+      age: { ar: "العمر", en: "Age" },
       service: { ar: "الاستفسار", en: "Inquiry" },
       message: { ar: "التفاصيل", en: "Details" },
     },
@@ -41,6 +45,7 @@
   /* ---------------- Contact links ---------------- */
   function applyLinks() {
     document.querySelectorAll("[data-wa]").forEach((a) => (a.href = waLink(P(T.waDefault))));
+    document.querySelectorAll("[data-wa-adults]").forEach((a) => (a.href = waLink(P(T.waAdults))));
     document.querySelectorAll("[data-tel]").forEach((a) => (a.href = `tel:${SITE.phone}`));
     document.querySelectorAll("[data-mail]").forEach((a) => (a.href = `mailto:${SITE.email}`));
     document.querySelectorAll("[data-linkedin]").forEach((a) => (a.href = SITE.linkedin));
@@ -174,20 +179,22 @@
         const featured = s.featured;
         return `
         <article class="card reveal group relative overflow-hidden p-0 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 ${featured ? "md:col-span-2 lg:col-span-1 border-primary/40 bg-gradient-to-br from-primary-soft to-surface" : ""}" style="--d:${(i % 3) * 90}ms">
-          ${featured ? `<span class="absolute top-5 end-5 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-ink">${P(T.featured)}</span>` : ""}
-          <button type="button" data-acc="svc" data-id="${s.id}" aria-expanded="${open}" aria-controls="svc-${s.id}" class="block w-full p-6 text-start">
-            <span class="grid h-14 w-14 place-items-center rounded-2xl ${i % 2 ? "bg-accent-soft text-accent-strong" : "bg-primary-soft text-primary"} transition duration-300 group-hover:scale-110 group-hover:-rotate-6">${ic(s.icon, "h-7 w-7")}</span>
-            <h3 class="mt-5 text-xl font-bold">${P(s.title)}</h3>
-            <p class="mt-2 leading-relaxed text-muted">${P(s.short)}</p>
-            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">${P(T.more)} ${ic("i-chevron", "acc-chevron transition-transform duration-300")}</span>
+          ${featured ? `<span class="ms-3.5 mt-3.5 inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-ink sm:absolute sm:top-5 sm:end-5 sm:m-0">${P(T.featured)}</span>` : ""}
+          <button type="button" data-acc="svc" data-id="${s.id}" aria-expanded="${open}" aria-controls="svc-${s.id}" class="block w-full p-3.5 text-start sm:p-6">
+            <span class="flex items-center gap-4 sm:block">
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl sm:h-14 sm:w-14 ${i % 2 ? "bg-accent-soft text-accent-strong" : "bg-primary-soft text-primary"} transition duration-300 group-hover:scale-110 group-hover:-rotate-6">${ic(s.icon, "h-7 w-7")}</span>
+              <span class="flex flex-1 items-center justify-between gap-3 sm:mt-5"><span role="heading" aria-level="3" class="text-lg font-bold sm:text-xl">${P(s.title)}</span>${ic("i-chevron", "acc-chevron text-primary transition-transform duration-300")}</span>
+            </span>
+            <span class="mt-2 hidden leading-relaxed text-muted sm:block">${P(s.short)}</span>
           </button>
           <div class="acc-panel" id="svc-${s.id}">
             <div>
-              <div class="mx-6 border-t border-line pb-6 pt-5">
+              <div class="mx-5 border-t border-line pb-6 pt-4 sm:mx-6 sm:pt-5">
+                <p class="mb-4 leading-relaxed text-muted sm:hidden">${P(s.short)}</p>
                 <ul class="space-y-2.5">
                   ${P(s.points).map((p) => `<li class="flex items-start gap-2.5 text-sm leading-relaxed">${ic("i-check", "mt-0.5 text-primary")}<span>${p}</span></li>`).join("")}
                 </ul>
-                <a href="${waLink(P(T.waService) + P(s.title))}" target="_blank" rel="noopener" class="btn-accent mt-5 w-full py-2.5 text-sm">${ic("i-chat")} ${P(T.ask)}</a>
+                <a href="${waLink(P(T.waService) + P(s.title))}" target="_blank" rel="noopener" class="btn-accent mt-5 w-full py-2.5 text-sm">${P(T.ask)}</a>
               </div>
             </div>
           </div>
@@ -207,7 +214,7 @@
         C.timeline
           .map(
             (t, i) => `
-          <li class="reveal relative" style="--d:${i * 70}ms">
+          <li class="reveal relative ${i > 1 ? "extra" : ""}" style="--d:${(i % 3) * 70}ms">
             <span class="absolute -start-10 top-0 grid h-8 w-8 place-items-center rounded-full border-2 border-primary bg-surface text-primary shadow-sm">${ic(t.icon, "h-4 w-4")}</span>
             <p class="text-sm font-semibold text-accent-strong">${P(t.date)}</p>
             <h4 class="mt-1 text-lg font-bold">${P(t.title)}</h4>
@@ -224,8 +231,8 @@
     if (tr && !tr.children.length) {
       tr.innerHTML = C.training
         .map(
-          (t) => `
-          <li class="flex items-start gap-3" dir="ltr">
+          (t, i) => `
+          <li class="flex items-start gap-3 ${i > 3 ? "extra" : ""}" dir="ltr">
             <span class="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-strong">${ic("i-check", "h-3.5 w-3.5")}</span>
             <span class="text-sm leading-relaxed"><span class="font-semibold">${t.title}</span><span class="block text-muted">${t.org} · ${t.year}</span></span>
           </li>`
@@ -239,6 +246,44 @@
     }
   }
 
+  /* ---------------- Render: adults, apps, tests ---------------- */
+  function renderWork() {
+    const box = (x, i) => `<li class="reveal rounded-3xl border border-line bg-surface p-4 shadow-sm sm:p-5" style="--d:${i * 70}ms"><span class="flex flex-wrap items-center gap-x-3 gap-y-2 font-bold leading-snug sm:flex-nowrap"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl ${i % 2 ? "bg-accent-soft text-accent-strong" : "bg-primary-soft text-primary"}">${ic(x.icon)}</span>${P(x.title)}</span><span class="mt-2 block text-sm leading-relaxed text-muted">${P(x.text)}</span></li>`;
+    const put = (id, html) => { const el = document.getElementById(id); if (el) { el.innerHTML = html; observeReveals(el); } };
+    put("adults-list", (C.adults || []).map(box).join(""));
+    put("tests-list", C.tests.map(box).join(""));
+    put("apps-grid", C.apps.map((a, i) => `<div class="app-tile ${i > 7 ? "extra" : ""}"><img src="assets/images/apps/${a.id}.webp" alt="" width="64" height="64" loading="lazy" /><div><b>${P(a.name)}</b><span>${P(a.about)}</span></div></div>`).join(""));
+  }
+
+  /* ---------------- Long lists: show more / less ---------------- */
+  function labelMore() {
+    document.querySelectorAll("[data-more]").forEach((b) => (b.textContent = P(b.getAttribute("aria-expanded") === "true" ? T.showLess : T.showMore)));
+  }
+  function initMore() {
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-more]");
+      if (!b) return;
+      const list = document.getElementById(b.dataset.more), open = list.classList.toggle("open");
+      b.setAttribute("aria-expanded", String(open));
+      labelMore();
+      if (open) observeReveals(list);
+      else b.scrollIntoView({ block: "center", behavior: "instant" });
+    });
+  }
+
+  /* ---------------- Floating button steps aside ---------------- */
+  function initFab() {
+    const fab = document.querySelector(".tele-fab"), end = document.getElementById("contact"), form = document.getElementById("screening-app");
+    if (!fab) return;
+    let last = window.scrollY;
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      fab.classList.toggle("away", (y > last && y > 200) || (end && end.getBoundingClientRect().top < window.innerHeight * 0.7) || (form && form.getBoundingClientRect().top < window.innerHeight * 0.9 && form.getBoundingClientRect().bottom > window.innerHeight * 0.4));
+      last = y;
+    }, { passive: true });
+  }
+
   /* ---------------- Render: FAQ ---------------- */
   function renderFaq() {
     const list = document.getElementById("faq-list");
@@ -247,10 +292,10 @@
     list.innerHTML = C.faq
       .map(
         (f, i) => `
-        <div class="card reveal p-0" style="--d:${i * 50}ms">
-          <button type="button" data-acc="faq" data-idx="${i}" aria-expanded="${openIdx.includes(String(i))}" aria-controls="faq-${i}" class="flex w-full items-center justify-between gap-4 p-5 text-start sm:p-6">
+        <div class="card reveal p-0 ${i > 4 ? "extra" : ""}" style="--d:${(i % 5) * 50}ms">
+          <button type="button" data-acc="faq" data-idx="${i}" aria-expanded="${openIdx.includes(String(i))}" aria-controls="faq-${i}" class="flex w-full items-center justify-between gap-4 p-4 text-start sm:p-6">
             <span class="flex items-center gap-3 font-bold sm:text-lg">
-              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sun-soft text-warn">${ic("i-help", "h-5 w-5")}</span>
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">${ic("i-help", "h-5 w-5")}</span>
               ${P(f.q)}
             </span>
             <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-surface-2">${ic("i-chevron", "acc-chevron transition-transform duration-300")}</span>
@@ -325,14 +370,48 @@
   }
 
   /* ---------------- Contact form ---------------- */
+  const inquiries = () => [["general", P(T.general)], ...C.services.map((s) => [s.id, P(s.title)]), ...(C.adults?.length ? [["adults", P(T.adults)]] : [])];
+
   function renderServiceSelect() {
-    const sel = document.getElementById("service-select");
-    if (!sel) return;
-    const cur = sel.value;
-    sel.innerHTML =
-      `<option value="general">${P(T.general)}</option>` +
-      C.services.map((s) => `<option value="${s.id}">${P(s.title)}</option>`).join("");
-    if (cur) sel.value = cur;
+    const box = document.getElementById("service-pick");
+    if (!box) return;
+    const now = box.querySelector("input").value, all = inquiries();
+    box.querySelector("#service-value").textContent = (all.find(([id]) => id === now) || all[0])[1];
+    box.querySelector("ul").innerHTML = all.map(([id, name]) => `<li role="option" id="svc-opt-${id}" data-v="${id}" aria-selected="${id === now}"><span>${name}</span>${ic("i-check")}</li>`).join("");
+  }
+
+  function initServiceSelect() {
+    const box = document.getElementById("service-pick");
+    if (!box) return;
+    const btn = box.querySelector("button"), list = box.querySelector("ul"), input = box.querySelector("input");
+    let at = 0;
+    const items = () => [...list.children], isOpen = () => btn.getAttribute("aria-expanded") === "true";
+    const mark = (i) => {
+      at = Math.max(0, Math.min(items().length - 1, i));
+      items().forEach((li, k) => li.classList.toggle("at", k === at));
+      items()[at].scrollIntoView({ block: "nearest" });
+      btn.setAttribute("aria-activedescendant", items()[at].id);
+    };
+    const show = (open) => {
+      btn.setAttribute("aria-expanded", String(open));
+      list.classList.toggle("hidden", !open);
+      if (open) mark(items().findIndex((li) => li.dataset.v === input.value));
+      else btn.removeAttribute("aria-activedescendant");
+    };
+    const choose = (li) => { input.value = li.dataset.v; renderServiceSelect(); show(false); };
+    btn.addEventListener("click", () => { btn.focus(); show(!isOpen()); });
+    list.addEventListener("mousedown", (e) => e.preventDefault());
+    list.addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) { choose(li); btn.focus(); } });
+    btn.addEventListener("blur", () => show(false));
+    document.addEventListener("pointerdown", (e) => { if (!box.contains(e.target)) show(false); }); // Safari gives a tapped button no focus, so no blur
+    btn.addEventListener("keydown", (e) => {
+      const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (step) { e.preventDefault(); isOpen() ? mark(at + step) : show(true); }
+      else if (!isOpen()) return;
+      else if (e.key === "Home" || e.key === "End") { e.preventDefault(); mark(e.key === "Home" ? 0 : items().length - 1); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(items()[at]); }
+      else if (e.key === "Escape") { e.preventDefault(); show(false); }
+    });
   }
 
   function initForm() {
@@ -348,7 +427,7 @@
         return;
       }
       err.classList.add("hidden");
-      const svc = d.service === "general" ? P(T.general) : P(C.services.find((s) => s.id === d.service)?.title);
+      const svc = inquiries().find(([id]) => id === d.service)[1];
       const lines = [
         P(T.form.hello),
         `${P(T.form.name)}: ${d.name.trim()}`,
@@ -365,9 +444,11 @@
     applyLinks();
     renderServices();
     renderAbout();
+    renderWork();
     renderFaq();
     renderMedia();
     renderServiceSelect();
+    labelMore();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -380,6 +461,9 @@
     initAccordions();
     initLightbox();
     initForm();
+    initServiceSelect();
+    initMore();
+    initFab();
     renderSocial();
 
     window.I18N.init(); // triggers langchange → renderAll

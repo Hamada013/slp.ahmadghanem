@@ -199,6 +199,39 @@ window.CONTENT = {
     },
   ],
 
+  /* ---------------- Adults ---------------- */
+  adults: [
+    { icon: "i-wave", title: { ar: "التأتأة", en: "Stuttering" }, text: { ar: "كلام أسهل وثقة أكبر في العمل والحياة", en: "Easier talking and more confidence at work and in life" } },
+    { icon: "i-mic", title: { ar: "الصوت", en: "Voice" }, text: { ar: "البحّة وإجهاد الصوت والعناية به", en: "Hoarseness, vocal strain and voice care" } },
+    { icon: "i-message", title: { ar: "بعد الجلطة الدماغية", en: "After a stroke" }, text: { ar: "استعادة الكلمات والفهم والتواصل مع العائلة", en: "Regaining words, understanding and family communication" } },
+  ],
+
+  /* ---------------- My apps (shown only, no links: they open with an account) ---------------- */
+  apps: [
+    { id: "voc", name: { ar: "كلمة", en: "Vocabulary Builder" }, about: { ar: "المفاهيم والكلمات", en: "Concepts and words" } },
+    { id: "senb", name: { ar: "جملة", en: "Sentence Builder" }, about: { ar: "بناء الجمل", en: "Building sentences" } },
+    { id: "articulation", name: { ar: "نطقي", en: "Arabic Articulation" }, about: { ar: "الأصوات والكلمات", en: "Sounds and words" } },
+    { id: "taffaha", name: { ar: "مقطع", en: "Sound Train" }, about: { ar: "قطار الأصوات والمقاطع", en: "A train of sounds and syllables" } },
+    { id: "aural", name: { ar: "روتيني", en: "My Routine" }, about: { ar: "السمع والإصغاء كل يوم", en: "Everyday listening" } },
+    { id: "naming", name: { ar: "ما اسمي؟", en: "What's My Name?" }, about: { ar: "أسماء الأشياء بالتلميحات", en: "Naming things with clues" } },
+    { id: "songs", name: { ar: "يلا نغني", en: "Yalla Sing" }, about: { ar: "أغانٍ ببطاقات مصورة", en: "Songs with picture cards" } },
+    { id: "follow", name: { ar: "اتبع التعليمات", en: "Follow Directions" }, about: { ar: "فهم التعليمات", en: "Understanding directions" } },
+    { id: "arabicsounds", name: { ar: "أصواتي العربية", en: "My Arabic Sounds" }, about: { ar: "أصوات الكلام", en: "Speech sounds" } },
+    { id: "sounds", name: { ar: "أصوات من حولي", en: "Sounds Around Me" }, about: { ar: "الاستماع والتمييز", en: "Listening and telling apart" } },
+    { id: "bw", name: { ar: "قبل الكلمة", en: "Before the Word" }, about: { ar: "مهارات ما قبل الكلام", en: "Skills before talking" } },
+    { id: "fluency", name: { ar: "كلام وطلاقة", en: "Speech and Fluency" }, about: { ar: "الطلاقة والتنفس", en: "Fluency and breathing" } },
+    { id: "board", name: { ar: "لوحتي", en: "My Board" }, about: { ar: "جدول الجلسة والنجوم", en: "Session schedule and stars" } },
+    { id: "english", name: { ar: "My Artic", en: "My Artic" }, about: { ar: "النطق بالإنجليزية", en: "English articulation" } },
+  ],
+
+  /* ---------------- My own assessment tools ---------------- */
+  tests: [
+    { icon: "i-clipboard", title: { ar: "بطارية اللغة العربية", en: "Arabic Language Battery" }, text: { ar: "الفهم والتعبير، من الولادة حتى 12 سنة", en: "Understanding and expression, birth to 12 years" } },
+    { icon: "i-smile", title: { ar: "الكلمات الأولى", en: "First Words" }, text: { ar: "قائمة كلمات بالصور، من 8 إلى 30 شهراً", en: "A picture word list, 8 to 30 months" } },
+    { icon: "i-message", title: { ar: "اختبار المفردات", en: "Vocabulary Test" }, text: { ar: "عشرة أجزاء، من سنتين ونصف إلى 12 سنة", en: "Ten parts, 2½ to 12 years" } },
+    { icon: "i-wave", title: { ar: "أنا وكلامي", en: "Me and My Speech" }, text: { ar: "كيف تؤثر التأتأة في يومك، لكل الأعمار", en: "How stuttering affects your day, all ages" } },
+  ],
+
   /* ---------------- Timeline ---------------- */
   timeline: [
     {

@@ -18,10 +18,8 @@
   --accent: #f5a066;      /* apricot */
   --accent-strong: #b34f14;
   --accent-soft: #fde6d5;
-  --sun: #f6c453;
-  --sun-soft: #fdf2d2;
   --ok: #1f7f67;
-  --warn: #a86a00;
+  --warn: #b34f14;
   --alert: #c0392b;
   color-scheme: light;
 }
@@ -40,10 +38,8 @@
   --accent: #f7a56c;
   --accent-strong: #f7a56c;
   --accent-soft: #3d281b;
-  --sun: #f6c453;
-  --sun-soft: #3a311a;
   --ok: #5fd3b3;
-  --warn: #f6c453;
+  --warn: #f7a56c;
   --alert: #ff8a7a;
   color-scheme: dark;
 }
@@ -63,8 +59,6 @@
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
-  --color-sun: var(--sun);
-  --color-sun-soft: var(--sun-soft);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-alert: var(--alert);
@@ -109,14 +103,14 @@
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
   }
   .section {
-    @apply py-20 sm:py-28;
+    @apply py-14 sm:py-24;
     overflow-x: clip;
   }
   .eyebrow {
     @apply inline-flex items-center gap-2 rounded-full bg-primary-soft px-4 py-1.5 text-sm font-semibold text-primary;
   }
   .h-section {
-    @apply mt-4 text-3xl font-bold leading-tight sm:text-4xl;
+    @apply mt-4 text-3xl font-bold leading-tight text-balance sm:text-4xl;
   }
   .lead {
     @apply mt-4 text-lg leading-relaxed text-muted;
@@ -130,14 +124,16 @@
   .btn-ghost {
     @apply btn border-2 border-line bg-surface text-ink hover:border-primary hover:text-primary;
   }
-  /* Floating button to the telepractice page; follows the visitor, above the safe area. */
+  /* Floating button to the telepractice page: a small round icon on phones, words on wide screens.
+     It steps aside while the visitor scrolls down, and near the contact form (js/main.js). */
   .tele-fab {
-    @apply fixed z-40 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3.5 font-bold text-primary-ink shadow-xl shadow-primary/30 transition hover:-translate-y-0.5;
-    inset-inline-end: 1.25rem;
-    bottom: max(1.25rem, env(safe-area-inset-bottom));
-    min-height: 3.25rem;
+    @apply fixed z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary font-bold text-primary-ink shadow-xl shadow-primary/30 transition duration-300 lg:h-auto lg:w-auto lg:px-6 lg:py-3.5;
+    inset-inline-end: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
   }
-  .tele-fab .icon { @apply h-6 w-6; }
+  .tele-fab .icon { @apply h-6 w-6 lg:hidden; }
+  .tele-fab span { @apply hidden lg:inline; }
+  .tele-fab.away { @apply pointer-events-none translate-y-24 opacity-0; }
   .card {
     @apply rounded-3xl border border-line bg-surface p-6 shadow-sm transition duration-300;
   }
@@ -157,9 +153,30 @@
     @apply w-full rounded-2xl border-2 border-line bg-surface px-4 py-3 text-ink placeholder:text-muted/70 transition focus:border-primary focus:outline-none;
   }
   .answer-btn {
-    @apply flex w-full items-center justify-between gap-3 rounded-2xl border-2 border-line bg-surface px-5 py-4 text-start text-lg font-semibold transition hover:-translate-y-0.5 hover:border-primary hover:bg-primary-soft;
+    @apply flex w-full items-center justify-center gap-3 rounded-2xl border-2 border-line bg-surface px-5 py-4 text-center text-lg font-semibold transition hover:-translate-y-0.5 hover:border-primary hover:bg-primary-soft;
   }
 }
+
+@layer components {
+  .app-tile { @apply flex items-center gap-2.5 rounded-2xl sm:gap-3 sm:rounded-3xl border border-line bg-surface p-2.5 shadow-sm sm:p-4; }
+  .app-tile img { @apply h-12 w-12 shrink-0 rounded-xl sm:rounded-2xl sm:h-16 sm:w-16; }
+  .app-tile b { @apply block leading-snug; }
+  .app-tile span { @apply mt-0.5 block text-xs leading-snug sm:text-sm text-muted; }
+
+  /* Own drop-down list (js/main.js), in the site's style. */
+  .pick { @apply relative; }
+  .pick > button { @apply flex items-center justify-between gap-3 text-start; }
+  .pick > button[aria-expanded="true"] .icon { @apply rotate-180; }
+  .pick ul { @apply absolute inset-x-0 top-full z-30 mt-2 max-h-72 overflow-y-auto rounded-2xl border border-line bg-surface p-1.5 shadow-xl; }
+  .pick li { @apply flex cursor-pointer items-center justify-between gap-3 rounded-xl px-4 py-3; }
+  .pick li.at { @apply bg-surface-2; }
+  .pick li[aria-selected="true"] { @apply bg-primary-soft font-semibold text-primary; }
+  .pick li .icon { @apply invisible; }
+  .pick li[aria-selected="true"] .icon { @apply visible; }
+}
+
+/* Long lists: the first rows show, the rest open with «عرض المزيد». Outside the layers, so it wins. */
+[data-fold]:not(.open) > .extra { display: none; }
 
 /* ---------- Scroll reveal ---------- */
 .reveal {
@@ -218,7 +235,7 @@
 .anim-float { animation: float 6s ease-in-out infinite; animation-delay: var(--delay, 0s); }
 .anim-bob { animation: bob 7s ease-in-out infinite; }
 .anim-spin-slow { animation: spin-slow 40s linear infinite; }
-.anim-blob { animation: blob 14s ease-in-out infinite; }
+.anim-blob { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; animation: blob 14s ease-in-out infinite; }
 .anim-ripple { animation: ripple 3.2s ease-out infinite; animation-delay: var(--delay, 0s); }
 .anim-dash { stroke-dasharray: 6 10; animation: dash 6s linear infinite; }
 .anim-pop { animation: pop-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -310,8 +327,8 @@
   .tp-live i { @apply h-2.5 w-2.5 rounded-full bg-red-500; }
   .tp-time { @apply font-mono opacity-80; }
   .tp-tiles { @apply absolute end-3 top-3 z-10 grid gap-2; }
-  .tp-tile { @apply relative grid h-14 w-[4.5rem] place-items-center overflow-hidden rounded-xl border-2 border-white/80 bg-[#fff1e3] shadow-lg sm:h-24 sm:w-28; }
-  .tp-tile img, .tp-tile svg { @apply h-9 w-9 object-contain sm:h-16 sm:w-16; }
+  .tp-tile { @apply relative grid h-14 w-[4.5rem] place-items-center overflow-hidden rounded-xl border-2 border-white/80 pb-4 sm:pb-6 bg-[#fff1e3] shadow-lg sm:h-24 sm:w-28; }
+  .tp-tile img, .tp-tile svg { @apply h-8 w-8 object-contain sm:h-16 sm:w-16; }
   .tp-tile span { @apply absolute inset-x-0 bottom-0 bg-black/45 py-0.5 text-center text-[11px] font-bold text-white; }
   .tp-kid { @apply bg-[#e6f4ee]; }
   .tp-bar { @apply absolute inset-x-0 bottom-3 z-10 mx-auto flex w-max gap-2 rounded-full bg-black/55 p-1.5 backdrop-blur; }
@@ -347,20 +364,14 @@
   .tp-letters span[data-s="bad"] { @apply border-accent/60 bg-accent/10; }
   .tp-letters span[data-s="mix"] { @apply border-accent/40; }
 
-  .tp-bars { @apply mt-4 grid gap-3; }
-  .tp-bars div { @apply grid items-center gap-3; grid-template-columns: 5.5rem 1fr 3rem; }
-  .tp-bars span { @apply text-sm font-semibold; }
-  .tp-bars i { @apply block h-3 overflow-hidden rounded-full bg-surface-2; }
-  .tp-bars u { @apply block h-full rounded-full bg-primary; width: var(--p); }
-  .tp-bars b { @apply text-end text-sm; }
-  .tp-goals { @apply grid gap-2; }
-  .tp-goals p { @apply flex items-center justify-between gap-3 rounded-2xl border border-accent/40 bg-accent/10 px-4 py-2.5 text-sm; }
-  .tp-goals p[data-state="done"] { @apply border-primary/40 bg-primary-soft; }
-  .tp-goals b { @apply shrink-0 rounded-full bg-surface px-2.5 py-0.5 text-xs; }
-  .tp-scale { @apply mt-4 grid grid-cols-4 gap-2 text-center text-sm font-bold; }
-  .tp-scale span { @apply rounded-xl border border-line py-2 text-muted; }
-  .tp-scale span::after { content: "%"; }
-  .tp-scale span.on { @apply border-primary bg-primary text-primary-ink; }
+  /* Goals as the parents' board shows them: words and three steps, no percentages. */
+  .tp-goals { @apply mt-2 divide-y divide-line; }
+  .tp-goals li { @apply py-4; }
+  .tp-goals b { @apply block leading-relaxed; }
+  .tp-goals p { @apply mt-2 flex items-center gap-3 text-sm text-muted; }
+  .tp-goals i { @apply flex gap-1.5; }
+  .tp-goals u { @apply block h-2 w-9 rounded-full bg-surface-2 ring-1 ring-line; }
+  .tp-goals u.on { @apply bg-primary ring-primary; }
 
   .tp-device { @apply overflow-hidden rounded-3xl border-[8px] border-[#2b211b] bg-[#2b211b] shadow-xl; }
   .tp-device img { @apply aspect-[4/3] w-full rounded-2xl object-cover; }
@@ -371,18 +382,8 @@
   .tp-phone { @apply mx-auto grid w-full max-w-[15rem] justify-items-center gap-3; }
   .tp-phone figcaption { @apply text-center font-semibold; }
   .tp-phone-screen { @apply relative grid aspect-[9/17] w-full content-center justify-items-center gap-3 overflow-hidden rounded-[2.2rem] border-[9px] border-[#2b211b] bg-surface p-4 shadow-xl; }
-  .tp-start img { @apply h-20 w-20 rounded-3xl shadow-md; }
-  .tp-start b { @apply text-lg; }
-  .tp-input { @apply w-full rounded-2xl border-2 border-line bg-surface py-2.5 text-center font-bold; }
-  .tp-enter { @apply w-full rounded-2xl bg-[#0284c7] py-2.5 text-center font-bold text-white; }
-  .tp-mark { @apply p-0; }
-  .tp-mark img { @apply h-full w-full object-cover; object-position: 50% 62%; }
-  .tp-stickers b { @apply text-lg; }
-  .tp-stickers div { @apply grid grid-cols-2 gap-3; }
-  .tp-stickers span { @apply grid h-16 w-16 place-items-center rounded-full border-4 border-white bg-[#fff3cf] text-2xl font-bold text-[#8a5a00] shadow-[0_0_0_2px_#f0b63b]; }
-  .tp-stickers span.new { @apply rotate-6 bg-[#f0b63b] text-white; }
-  .tp-stickers span.slot { @apply border-2 border-dashed border-[#e6d3a0] bg-transparent shadow-none; }
-  .tp-stickers small { @apply text-center text-xs text-muted; }
+  .tp-phone-screen:has(> img) { @apply aspect-[390/740] p-0; }
+  .tp-phone-screen > img { @apply h-full w-full; }
 
   .tp-need li { @apply flex items-center gap-4 text-lg font-semibold; }
   .tp-need .icon { @apply h-8 w-8 shrink-0 text-primary; }

@@ -12,6 +12,9 @@
   const UI = {
     introTitle: { ar: "لنبدأ بعمر طفلك", en: "Let's start with your child's age" },
     dobLabel: { ar: "تاريخ ميلاد الطفل", en: "Child's date of birth" },
+    day: { ar: "اليوم", en: "Day" },
+    month: { ar: "الشهر", en: "Month" },
+    year: { ar: "السنة", en: "Year" },
     or: { ar: "أو اختر الفئة العمرية مباشرة", en: "or choose the age group directly" },
     ageIs: { ar: "عمر الطفل", en: "Child's age" },
     willUse: { ar: "سيتم استخدام أسئلة فئة", en: "Questions will be for" },
@@ -58,7 +61,7 @@
           en: "Some skills aren't consistent yet. This may be within normal differences between children, but we recommend using the tips below and repeating the screening in 4 to 6 weeks. If you're worried, an early consultation can give you peace of mind.",
         },
         icon: "i-eye",
-        badge: "bg-sun-soft text-warn",
+        badge: "bg-accent-soft text-warn",
       },
       alert: {
         title: { ar: "يُنصح بالتقييم المتخصص", en: "A professional assessment is recommended" },
@@ -72,7 +75,7 @@
     },
   };
 
-  const state = { step: "intro", band: null, months: null, dob: "", q: 0, answers: [] };
+  const state = { step: "intro", band: null, months: null, dob: "", parts: ["", "", ""], q: 0, answers: [] };
   let root;
 
   /* ---------- helpers ---------- */
@@ -97,11 +100,6 @@
     const y = Math.floor(m / 12), r = m % 12;
     if (y === 0) return m === 0 ? "أقل من شهر" : arMonths(m);
     return r ? `${arYears(y)} و${arMonths(r)}` : arYears(y);
-  }
-
-  function todayISO() {
-    const d = new Date();
-    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   }
 
   /* ---------- scoring ---------- */
@@ -158,10 +156,14 @@
           <h3 class="text-2xl font-bold">${P(UI.introTitle)}</h3>
         </div>
 
-        <label class="mt-8 block">
-          <span class="mb-2 block font-semibold">${P(UI.dobLabel)}</span>
-          <input type="date" id="dob" class="field max-w-xs" max="${todayISO()}" value="${state.dob}" />
-        </label>
+        <fieldset class="mt-8">
+          <legend class="mb-2 block font-semibold">${P(UI.dobLabel)}</legend>
+          <div class="flex max-w-xs gap-2" dir="ltr">
+            ${[["d", UI.day, 2, "31"], ["m", UI.month, 2, "12"], ["y", UI.year, 4, String(new Date().getFullYear() - 3)]]
+              .map(([k, name, n, ph], i) => `<label class="${n === 4 ? "flex-[1.5]" : "flex-1"} min-w-0 text-center text-sm text-muted"><span class="mb-1 block">${P(name)}</span><input id="dob-${k}" data-dob="${i}" inputmode="numeric" autocomplete="off" maxlength="${n}" placeholder="${ph}" value="${state.parts[i]}" class="field px-2 text-center text-lg text-ink" /></label>`)
+              .join("")}
+          </div>
+        </fieldset>
         ${ageInfo}
 
         <div class="my-8 flex items-center gap-4 text-sm text-muted">
@@ -171,7 +173,7 @@
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">${pills}</div>
 
         <button type="button" id="start" class="btn-primary mt-8 w-full text-base sm:w-auto" ${state.band == null ? "disabled" : ""}>
-          ${P(UI.start)} ${ic("i-arrow", "flip-rtl")}
+          ${P(UI.start)}
         </button>
 
         <div class="mt-8 space-y-3 border-t border-line pt-6 text-sm text-muted">
@@ -179,12 +181,6 @@
           <p class="flex items-start gap-2">${ic("i-info", "mt-0.5 text-primary")}<span>${P(UI.disclaimer)}</span></p>
         </div>
       </div>`;
-  }
-
-  function answerMark(id) {
-    if (id === "yes") return `<span class="grid h-8 w-8 place-items-center rounded-full bg-ok text-white dark:text-[#0f2a22]">${ic("i-check", "h-4 w-4")}</span>`;
-    if (id === "sometimes") return `<span class="h-8 w-8 rounded-full border-[3px] border-warn bg-[linear-gradient(90deg,var(--warn)_50%,transparent_50%)] rtl:bg-[linear-gradient(270deg,var(--warn)_50%,transparent_50%)]"></span>`;
-    return `<span class="h-8 w-8 rounded-full border-[3px] border-muted/50"></span>`;
   }
 
   function viewQuestion() {
@@ -198,7 +194,7 @@
       .map(
         (a, i) => `
         <button type="button" class="answer-btn ${state.answers[state.q] === a.id ? "border-primary bg-primary-soft" : ""}" data-answer="${a.id}" style="animation-delay:${80 + i * 60}ms">
-          <span>${P(a)}</span>${answerMark(a.id)}
+          ${P(a)}
         </button>`
       )
       .join("");
@@ -222,9 +218,9 @@
 
         <div class="mt-8 flex items-center justify-between">
           <button type="button" id="prev" class="btn px-0 text-muted hover:text-ink" ${state.q === 0 ? 'data-to-intro="1"' : ""}>
-            ${ic("i-arrow", "rotate-180 flip-rtl")} ${P(UI.back)}
+            ${P(UI.back)}
           </button>
-          <button type="button" id="restart" class="btn px-0 text-muted hover:text-ink">${ic("i-refresh")} ${P(UI.restart)}</button>
+          <button type="button" id="restart" class="btn px-0 text-muted hover:text-ink">${P(UI.restart)}</button>
         </div>
       </div>`;
   }
@@ -289,9 +285,9 @@
         </div>
 
         <div class="no-print mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a id="send-wa" href="#" target="_blank" rel="noopener" class="btn-primary">${ic("i-chat")} ${P(UI.sendWa)}</a>
-          <button type="button" id="print" class="btn-ghost">${ic("i-printer")} ${P(UI.print)}</button>
-          <button type="button" id="restart" class="btn-ghost">${ic("i-refresh")} ${P(UI.restart)}</button>
+          <a id="send-wa" href="#" target="_blank" rel="noopener" class="btn-primary">${P(UI.sendWa)}</a>
+          <button type="button" id="print" class="btn-ghost">${P(UI.print)}</button>
+          <button type="button" id="restart" class="btn-ghost">${P(UI.restart)}</button>
         </div>
 
         <p class="mt-8 flex items-start gap-2 border-t border-line pt-6 text-xs text-muted">${ic("i-info", "mt-0.5")}<span>${P(UI.disclaimer)}</span></p>
@@ -339,6 +335,7 @@
     if (t.dataset.band != null) {
       state.band = Number(t.dataset.band);
       state.dob = "";
+      state.parts = ["", "", ""];
       state.months = null;
       render();
       return;
@@ -373,7 +370,7 @@
       return;
     }
     if (t.id === "restart") {
-      Object.assign(state, { step: "intro", band: null, months: null, dob: "", q: 0, answers: [] });
+      Object.assign(state, { step: "intro", band: null, months: null, dob: "", parts: ["", "", ""], q: 0, answers: [] });
       render(true);
       return;
     }
@@ -384,27 +381,35 @@
     }
   }
 
-  function onChange(e) {
-    if (e.target.id !== "dob") return;
-    state.dob = e.target.value;
-    if (!state.dob) {
-      state.months = null;
+  /* Day / month / year boxes: digits only, Arabic digits accepted, moves on by itself. */
+  function onInput(e) {
+    const box = e.target.closest("[data-dob]");
+    if (!box) return;
+    const i = Number(box.dataset.dob);
+    box.value = box.value.replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g, "");
+    state.parts[i] = box.value;
+    const [d, m, y] = state.parts.map(Number), had = state.dob;
+    state.dob = d && m && state.parts[2].length === 4 ? `${y}-${m}-${d}` : "";
+    if (state.dob) {
+      const dob = new Date(y, m - 1, d), real = dob.getDate() === d && dob.getMonth() === m - 1;
+      state.months = real && dob <= new Date() ? monthsBetween(dob) : -1;
+      const idx = state.months >= 0 ? bandForMonths(state.months) : -1;
+      state.band = idx >= 0 ? idx : null;
+    } else if (had) state.band = state.months = null;
+    if (state.dob || had) {
       render();
-      return;
+      const again = root.querySelector(`[data-dob="${i}"]`);
+      again.focus();
+      again.setSelectionRange(again.value.length, again.value.length);
     }
-    const dob = new Date(state.dob + "T00:00:00");
-    const m = monthsBetween(dob);
-    state.months = isNaN(m) || dob > new Date() ? -1 : m;
-    const idx = state.months >= 0 ? bandForMonths(state.months) : -1;
-    state.band = idx >= 0 ? idx : null;
-    render();
+    if (i < 2 && box.value.length === 2) root.querySelector(`[data-dob="${i + 1}"]`).focus();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     root = document.getElementById("screening-app");
     if (!root) return;
     root.addEventListener("click", onClick);
-    root.addEventListener("change", onChange);
+    root.addEventListener("input", onInput);
     document.addEventListener("langchange", () => render());
     window.addEventListener("afterprint", () => document.documentElement.classList.remove("print-result"));
     render();

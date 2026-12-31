@@ -38,7 +38,7 @@ jobs:
         if: steps.ready.outputs.yes
         run: |
           mkdir _site
-          cp index.html telepractice.html _site/
+          cp index.html telepractice.html 404.html robots.txt sitemap.xml _site/
           cp -R dist assets js _site/
       - name: Publish
         if: steps.ready.outputs.yes

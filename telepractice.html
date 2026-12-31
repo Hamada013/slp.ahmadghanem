@@ -9,7 +9,13 @@
   <meta name="theme-color" content="#17120f" media="(prefers-color-scheme: dark)" />
   <meta property="og:title" content="الجلسات أونلاين | اختصاصي الكلام واللغة أحمد غانم" />
   <meta property="og:description" content="لكل صوتٍ الحقّ أن يُسمَع ويُفهَم. جلسات نطق ولغة أونلاين وفحص مسحي مجاني للأطفال." />
-  <meta property="og:image" content="assets/images/logo.webp" />
+  <meta property="og:image" content="https://ahmadghanem-slp.pages.dev/assets/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ar_SY" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:url" content="https://ahmadghanem-slp.pages.dev/telepractice" />
+  <link rel="canonical" href="https://ahmadghanem-slp.pages.dev/telepractice" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/images/logo.webp" type="image/webp" />
   <link rel="apple-touch-icon" href="assets/images/logo.webp" />
@@ -96,10 +102,11 @@
       </a>
 
       <ul class="hidden items-center gap-1 lg:flex">
-        <li><a href="index.html#about" class="nav-link" data-i18n="nav.about">من أنا</a></li>
         <li><a href="index.html#services" class="nav-link" data-i18n="nav.services">الخدمات</a></li>
         <li><a href="index.html#screening" class="nav-link" data-i18n="nav.screening">الفحص المسحي</a></li>
+        <li><a href="index.html#apps" class="nav-link" data-i18n="nav.apps">التطبيقات</a></li>
         <li><a href="telepractice.html" class="nav-link" data-i18n="nav.tele">جلسات أونلاين</a></li>
+        <li><a href="index.html#about" class="nav-link" data-i18n="nav.about">من أنا</a></li>
         <li><a href="index.html#faq" class="nav-link" data-i18n="nav.faq">أسئلة شائعة</a></li>
         <li><a href="index.html#contact" class="nav-link" data-i18n="nav.contact">تواصل</a></li>
       </ul>
@@ -110,9 +117,7 @@
           <svg class="icon dark:hidden"><use href="#i-moon"/></svg>
           <svg class="icon hidden dark:block"><use href="#i-sun"/></svg>
         </button>
-        <a href="#" data-wa class="btn-primary hidden px-5 py-2.5 text-sm sm:inline-flex" target="_blank" rel="noopener">
-          <svg class="icon"><use href="#i-chat"/></svg>
-          <span data-i18n="nav.book">احجز استشارة</span>
+        <a href="#" data-wa class="btn-primary hidden px-5 py-2.5 text-sm sm:inline-flex" target="_blank" rel="noopener"><span data-i18n="nav.book">احجز استشارة</span>
         </a>
         <button type="button" id="menu-toggle" class="icon-btn lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="القائمة" data-i18n-attr="aria-label:a11y.menu">
           <svg class="icon" data-open-icon><use href="#i-menu"/></svg>
@@ -124,16 +129,15 @@
     <!-- Mobile menu -->
     <div id="mobile-menu" class="hidden border-t border-line bg-bg/95 backdrop-blur-md lg:hidden">
       <ul class="container-x flex flex-col gap-1 py-4">
-        <li><a href="index.html#about" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.about">من أنا</a></li>
         <li><a href="index.html#services" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.services">الخدمات</a></li>
         <li><a href="index.html#screening" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.screening">الفحص المسحي</a></li>
+        <li><a href="index.html#apps" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.apps">التطبيقات</a></li>
         <li><a href="telepractice.html" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.tele">جلسات أونلاين</a></li>
+        <li><a href="index.html#about" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.about">من أنا</a></li>
         <li><a href="index.html#faq" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.faq">أسئلة شائعة</a></li>
         <li><a href="index.html#contact" class="block rounded-2xl px-4 py-3 font-medium hover:bg-surface-2" data-i18n="nav.contact">تواصل</a></li>
         <li class="pt-2">
-          <a href="#" data-wa class="btn-primary w-full" target="_blank" rel="noopener">
-            <svg class="icon"><use href="#i-chat"/></svg>
-            <span data-i18n="nav.book">احجز استشارة</span>
+          <a href="#" data-wa class="btn-primary w-full" target="_blank" rel="noopener"><span data-i18n="nav.book">احجز استشارة</span>
           </a>
         </li>
       </ul>
@@ -147,9 +151,9 @@
         <div>
           <span class="eyebrow reveal"><svg class="icon"><use href="#i-monitor"/></svg><span data-i18n="tp.eyebrow">الجلسات أونلاين</span></span>
           <h1 class="mt-5 text-4xl font-bold leading-tight sm:text-5xl reveal" data-i18n="tp.title">ماذا يحدث في الجلسة أونلاين؟</h1>
-          <p class="lead reveal" data-i18n="tp.lead">جلسة مباشرة بالصوت والصورة، على شاشة نتشاركها: ألعاب نطق ولغة صمّمتها بنفسي، وتقييم وتقارير تُحفظ لطفلك، وتدريب بسيط في البيت بين الجلسات.</p>
+          <p class="lead reveal" data-i18n="tp.lead">جلسة مباشرة بالصوت والصورة، على شاشة نتشاركها: ألعاب نطق ولغة صمّمتها بنفسي، وخطة واضحة لطفلك، وتدريب بسيط في البيت بين الجلسات.</p>
           <div class="mt-8 flex flex-wrap gap-3 reveal">
-            <a href="#" data-wa target="_blank" rel="noopener" class="btn-primary"><svg class="icon"><use href="#i-chat"/></svg><span data-i18n="tp.book">احجز جلسة تعريفية</span></a>
+            <a href="#" data-wa target="_blank" rel="noopener" class="btn-primary"><span data-i18n="tp.book">احجز جلسة تعريفية</span></a>
             <a href="#steps" class="btn-ghost"><span data-i18n="tp.how">كيف تسير الجلسة</span></a>
           </div>
         </div>
@@ -162,8 +166,8 @@
             <div class="tp-tiles">
               <div class="tp-tile"><img src="assets/images/logo.webp" alt="" /><span data-i18n="tp.you">أ. أحمد</span></div>
               <div class="tp-tile tp-kid">
-                <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="20" fill="#f6c9a5"/><path d="M12 33c0-14 9-22 20-22s20 8 20 22c-6-1-12-5-14-10-3 6-14 10-26 10Z" fill="#5b3a22"/><circle cx="25" cy="37" r="2.6" fill="#2b1a10"/><circle cx="39" cy="37" r="2.6" fill="#2b1a10"/><path d="M25 45q7 6 14 0" fill="none" stroke="#2b1a10" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="43" r="3" fill="#f29c8f" opacity=".6"/><circle cx="44" cy="43" r="3" fill="#f29c8f" opacity=".6"/></svg>
-                <span>آدم</span>
+                <img src="assets/images/telepractice/unicorn.svg" alt="" />
+                <span data-i18n="tp.child">ليان</span>
               </div>
             </div>
             <div class="tp-bar" aria-hidden="true"><span><svg class="icon"><use href="#i-mic"/></svg></span><span><svg class="icon"><use href="#i-eye"/></svg></span><span class="on"><svg class="icon"><use href="#i-monitor"/></svg></span><span class="end"><svg class="icon"><use href="#i-phone"/></svg></span></div>
@@ -181,10 +185,10 @@
           <h2 class="h-section reveal" data-i18n="tp.stepsTitle">من أول لقاء إلى التدريب في البيت</h2>
         </div>
         <ol class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <li class="card reveal tp-step"><b>١</b><svg class="icon"><use href="#i-clipboard"/></svg><h3 data-i18n="tp.s1">قبل الجلسة</h3><p data-i18n="tp.s1t">تاريخ الحالة وتقييم أونلاين، لنعرف من أين نبدأ.</p></li>
-          <li class="card reveal tp-step"><b>٢</b><svg class="icon"><use href="#i-monitor"/></svg><h3 data-i18n="tp.s2">في الجلسة</h3><p data-i18n="tp.s2t">نلعب معاً على شاشة مشتركة، وأنا أسمع وأصحّح مباشرة.</p></li>
-          <li class="card reveal tp-step"><b>٣</b><svg class="icon"><use href="#i-award"/></svg><h3 data-i18n="tp.s3">بعد الجلسة</h3><p data-i18n="tp.s3t">تقرير واضح بالأهداف والنسب، يتحدّث بعد كل جلسة.</p></li>
-          <li class="card reveal tp-step"><b>٤</b><svg class="icon"><use href="#i-heart"/></svg><h3 data-i18n="tp.s4">في البيت</h3><p data-i18n="tp.s4t">تدريب قصير للأهل بين الجلسات، باسم الطفل ورقمه.</p></li>
+          <li class="card reveal tp-step"><b>1</b><svg class="icon"><use href="#i-clipboard"/></svg><h3 data-i18n="tp.s1">قبل الجلسة</h3><p data-i18n="tp.s1t">تاريخ الحالة وتقييم أونلاين، لنعرف من أين نبدأ.</p></li>
+          <li class="card reveal tp-step"><b>2</b><svg class="icon"><use href="#i-monitor"/></svg><h3 data-i18n="tp.s2">في الجلسة</h3><p data-i18n="tp.s2t">نلعب معاً على شاشة مشتركة، وأنا أسمع وأصحّح مباشرة.</p></li>
+          <li class="card reveal tp-step"><b>3</b><svg class="icon"><use href="#i-award"/></svg><h3 data-i18n="tp.s3">بعد الجلسة</h3><p data-i18n="tp.s3t">رسالة قصيرة: على ماذا تدرّبنا، وكيف تكملون في البيت.</p></li>
+          <li class="card reveal tp-step"><b>4</b><svg class="icon"><use href="#i-heart"/></svg><h3 data-i18n="tp.s4">في البيت</h3><p data-i18n="tp.s4t">لوحة خاصة بطفلك، تُفتح برابط واحد أرسله لكم.</p></li>
         </ol>
       </div>
     </section>
@@ -202,11 +206,11 @@
             <li><svg class="icon"><use href="#i-check-circle"/></svg><span data-i18n="tp.a3">ملخّص بالأصوات التي تحتاج تدريباً</span></li>
           </ul>
         </div>
-        <div class="card reveal-scale tp-mock" aria-label="مثال: ملف آدم ونتيجة اختبار النطق" data-i18n-attr="aria-label:tp.aAlt">
+        <div class="card reveal-scale tp-mock" aria-label="مثال: ملف ليان ونتيجة اختبار النطق" data-i18n-attr="aria-label:tp.aAlt">
           <div class="tp-mock-head"><span class="tp-dot"></span><b data-i18n="tp.file">ملف الطفل</b><small dir="ltr">241-841</small></div>
           <dl class="tp-fields">
-            <div><dt data-i18n="tp.name">الاسم</dt><dd>آدم</dd></div>
-            <div><dt data-i18n="tp.age">العمر</dt><dd data-i18n="tp.ageV">٥ سنوات</dd></div>
+            <div><dt data-i18n="tp.name">الاسم</dt><dd data-i18n="tp.child">ليان</dd></div>
+            <div><dt data-i18n="tp.age">العمر</dt><dd data-i18n="tp.ageV">5 سنوات</dd></div>
             <div><dt data-i18n="tp.lang">اللغة</dt><dd data-i18n="tp.langV">العربية</dd></div>
             <div><dt data-i18n="tp.concern">سبب المراجعة</dt><dd data-i18n="tp.concernV">صعوبة في «س» و«ر»</dd></div>
           </dl>
@@ -235,33 +239,26 @@
       </div>
     </section>
 
-    <!-- ================= Reports and progress ================= -->
+    <!-- ================= Progress, as the parents' board shows it ================= -->
     <section class="section">
       <div class="container-x grid items-center gap-12 lg:grid-cols-2">
         <div class="lg:order-2">
           <span class="eyebrow reveal"><svg class="icon"><use href="#i-award"/></svg><span data-i18n="tp.s3">بعد الجلسة</span></span>
-          <h2 class="h-section reveal" data-i18n="tp.rTitle">تقارير وتقدّم تراه بعينك</h2>
-          <p class="lead reveal" data-i18n="tp.rText">لكل طفل خطة بأهداف قصيرة وواضحة. التطبيق يحسب النسب من الجلسات، وأقيّم بنفسي على ٢٠ و٤٠ و٦٠ و٨٠٪. يتحقق الهدف عند ٨٠٪.</p>
+          <h2 class="h-section reveal" data-i18n="tp.rTitle">تقدّم تراه بعينك</h2>
+          <p class="lead reveal" data-i18n="tp.rText">لكل طفل خطة بأهداف قصيرة وواضحة. ترى على لوحته ما نعمل عليه الآن، وأين وصل، وماذا تفعل في البيت.</p>
           <ul class="mt-6 space-y-3 reveal tp-list">
-            <li><svg class="icon"><use href="#i-check-circle"/></svg><span data-i18n="tp.r1">تقرير PDF تحفظه وتشاركه</span></li>
-            <li><svg class="icon"><use href="#i-check-circle"/></svg><span data-i18n="tp.r2">كل صوت ومستواه: مقاطع، كلمات، عبارات، جمل، قصص</span></li>
+            <li><svg class="icon"><use href="#i-check-circle"/></svg><span data-i18n="tp.r1">رسالة بعد الجلسة بخطوات بسيطة للبيت</span></li>
+            <li><svg class="icon"><use href="#i-check-circle"/></svg><span data-i18n="tp.r2">نجمة وتهنئة عند تحقيق كل هدف</span></li>
+            <li><svg class="icon"><use href="#i-check-circle"/></svg><span data-i18n="tp.r3">مكان لتكتب لي كيف كان التدريب</span></li>
           </ul>
         </div>
-        <div class="card reveal-scale tp-mock" aria-label="مثال: تقرير تقدّم آدم" data-i18n-attr="aria-label:tp.rAlt">
-          <div class="tp-mock-head"><span class="tp-dot"></span><b data-i18n="tp.report">تقرير آدم</b><small data-i18n="tp.weeks">آخر ٤ أسابيع</small></div>
-          <div class="tp-bars">
-            <div style="--p:67%"><span data-i18n="tp.l1">المقاطع</span><i><u></u></i><b dir="ltr">67%</b></div>
-            <div style="--p:85%"><span data-i18n="tp.l2">الكلمات</span><i><u></u></i><b dir="ltr">85%</b></div>
-            <div style="--p:40%"><span data-i18n="tp.l3">العبارات</span><i><u></u></i><b dir="ltr">40%</b></div>
-            <div style="--p:15%"><span data-i18n="tp.l4">الجمل</span><i><u></u></i><b dir="ltr">15%</b></div>
-          </div>
-          <p class="tp-mini-title" data-i18n="tp.goals">أهداف خطة التدخل</p>
-          <div class="tp-goals">
-            <p data-state="done"><span data-i18n="tp.goal1">يقول «س» صحيحاً في الكلمات</span><b data-i18n="tp.done">تحقق ٨٠٪</b></p>
-            <p><span data-i18n="tp.goal2">يقول «ر» صحيحاً في المقاطع</span><b dir="ltr">60%</b></p>
-            <p><span data-i18n="tp.goal3">يقول «س» صحيحاً في العبارات</span><b dir="ltr">40%</b></p>
-          </div>
-          <div class="tp-scale" aria-hidden="true"><span>20</span><span>40</span><span class="on">60</span><span>80</span></div>
+        <div class="card reveal-scale tp-mock" role="group" aria-label="مثال: أهداف ليان" data-i18n-attr="aria-label:tp.rAlt">
+          <div class="tp-mock-head"><span class="tp-dot"></span><b data-i18n="tp.report">نعمل عليها الآن</b><small data-i18n="tp.child">ليان</small></div>
+          <ul class="tp-goals">
+            <li><b data-i18n="tp.goal1">تقول «س» صحيحة في الكلمات</b><p><i><u class="on"></u><u class="on"></u><u class="on"></u></i><span data-i18n="tp.near">اقتربنا</span></p></li>
+            <li><b data-i18n="tp.goal2">تقول «ر» صحيحة في المقاطع</b><p><i><u class="on"></u><u class="on"></u><u></u></i><span data-i18n="tp.moving">نتقدّم</span></p></li>
+            <li><b data-i18n="tp.goal3">تقول «س» صحيحة في العبارات</b><p><i><u class="on"></u><u></u><u></u></i><span data-i18n="tp.began">بدأنا</span></p></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -271,36 +268,21 @@
       <div class="container-x">
         <div class="mx-auto max-w-2xl text-center">
           <span class="eyebrow reveal"><svg class="icon"><use href="#i-heart"/></svg><span data-i18n="tp.s4">في البيت</span></span>
-          <h2 class="h-section reveal" data-i18n="tp.hTitle">تدريب قصير مع الأهل بين الجلسات</h2>
-          <p class="lead reveal" data-i18n="tp.hText">ترسل لك الاسم والرقم، فيفتح التطبيق لطفلك فقط. خمس دقائق في اليوم، وتعلّم عند كل كلمة: «صح» أو «مرة ثانية».</p>
+          <h2 class="h-section reveal" data-i18n="tp.hTitle">لوحة خاصة بطفلك</h2>
+          <p class="lead reveal" data-i18n="tp.hText">أرسل لك رابطاً واحداً يفتح لوحة طفلك مباشرة، من دون كلمة سر. فيها تدريب اليوم والتطبيقات والأهداف.</p>
         </div>
         <div class="mt-14 grid items-start gap-8 sm:grid-cols-3">
-          <!-- Phone 1: the start screen -->
           <figure class="reveal tp-phone">
-            <div class="tp-phone-screen tp-start">
-              <img src="assets/images/logo.webp" alt="" />
-              <b data-i18n="tp.appName">نطقي</b>
-              <span class="tp-input">آدم</span>
-              <span class="tp-input" dir="ltr">241-841</span>
-              <span class="tp-enter" data-i18n="tp.enter">دخول</span>
-            </div>
-            <figcaption data-i18n="tp.p1">١. الاسم والرقم من المعالج</figcaption>
+            <div class="tp-phone-screen"><img src="assets/images/telepractice/board-home.webp" alt="" loading="lazy" width="585" height="1110" /></div>
+            <figcaption data-i18n="tp.p1">1. تدريب اليوم جاهز</figcaption>
           </figure>
-          <!-- Phone 2: the parents' marks -->
           <figure class="reveal tp-phone">
-            <div class="tp-phone-screen tp-mark">
-              <img src="assets/images/telepractice/home-marking.jpg" alt="" loading="lazy" />
-            </div>
-            <figcaption data-i18n="tp.p2">٢. «صح» أو «مرة ثانية» بعد كل كلمة</figcaption>
+            <div class="tp-phone-screen"><img src="assets/images/telepractice/board-map.webp" alt="" loading="lazy" width="585" height="1110" /></div>
+            <figcaption data-i18n="tp.p2">2. خريطة دروس ونجوم</figcaption>
           </figure>
-          <!-- Phone 3: stickers -->
           <figure class="reveal tp-phone">
-            <div class="tp-phone-screen tp-stickers">
-              <b data-i18n="tp.album">ألبوم الملصقات</b>
-              <div><span>س</span><span>ر</span><span>ب</span><span>س</span><span class="new">ر</span><span class="slot"></span></div>
-              <small data-i18n="tp.newSticker">ملصق جديد بعد كل تدريب</small>
-            </div>
-            <figcaption data-i18n="tp.p3">٣. ملصق في الألبوم بعد كل تدريب</figcaption>
+            <div class="tp-phone-screen"><img src="assets/images/telepractice/board-goals.webp" alt="" loading="lazy" width="585" height="1110" /></div>
+            <figcaption data-i18n="tp.p3">3. الأهداف وماذا تفعل في البيت</figcaption>
           </figure>
         </div>
       </div>
@@ -322,7 +304,7 @@
           <li class="card reveal"><svg class="icon"><use href="#i-calendar"/></svg><span data-i18n="tp.n6">موعد ثابت كل أسبوع</span></li>
         </ul>
         <div class="mt-12 text-center reveal">
-          <a href="#" data-wa target="_blank" rel="noopener" class="btn-primary"><svg class="icon"><use href="#i-chat"/></svg><span data-i18n="tp.book">احجز جلسة تعريفية</span></a>
+          <a href="#" data-wa target="_blank" rel="noopener" class="btn-primary"><span data-i18n="tp.book">احجز جلسة تعريفية</span></a>
           <p class="mt-4 text-sm text-muted" data-i18n="tp.demoNote">الصور والأسماء في هذه الصفحة أمثلة توضيحية، وليست لطفل حقيقي.</p>
         </div>
       </div>
@@ -349,10 +331,11 @@
       <div>
         <p class="font-bold" data-i18n="footer.links">روابط سريعة</p>
         <ul class="mt-4 grid grid-cols-2 gap-2 text-[#c9b5a7]">
-          <li><a href="index.html#about" class="hover:text-white" data-i18n="nav.about">من أنا</a></li>
           <li><a href="index.html#services" class="hover:text-white" data-i18n="nav.services">الخدمات</a></li>
           <li><a href="index.html#screening" class="hover:text-white" data-i18n="nav.screening">الفحص المسحي</a></li>
+          <li><a href="index.html#apps" class="hover:text-white" data-i18n="nav.apps">التطبيقات</a></li>
           <li><a href="telepractice.html" class="hover:text-white" data-i18n="nav.tele">جلسات أونلاين</a></li>
+          <li><a href="index.html#about" class="hover:text-white" data-i18n="nav.about">من أنا</a></li>
           <li><a href="index.html#faq" class="hover:text-white" data-i18n="nav.faq">أسئلة شائعة</a></li>
           <li><a href="index.html#contact" class="hover:text-white" data-i18n="nav.contact">تواصل</a></li>
         </ul>
