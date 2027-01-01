@@ -216,7 +216,7 @@ window.CONTENT = {
     { id: "naming", name: { ar: "ما اسمي؟", en: "What's My Name?" }, about: { ar: "أسماء الأشياء بالتلميحات", en: "Naming things with clues" } },
     { id: "songs", name: { ar: "يلا نغني", en: "Yalla Sing" }, about: { ar: "أغانٍ ببطاقات مصورة", en: "Songs with picture cards" } },
     { id: "follow", name: { ar: "اتبع التعليمات", en: "Follow Directions" }, about: { ar: "فهم التعليمات", en: "Understanding directions" } },
-    { id: "arabicsounds", name: { ar: "أصواتي العربية", en: "My Arabic Sounds" }, about: { ar: "أصوات الكلام", en: "Speech sounds" } },
+    { id: "arabicsounds", name: { ar: "أصواتي العربية", en: "My Sounds" }, about: { ar: "أصوات الكلام", en: "Speech sounds" } },
     { id: "sounds", name: { ar: "أصوات من حولي", en: "Sounds Around Me" }, about: { ar: "الاستماع والتمييز", en: "Listening and telling apart" } },
     { id: "bw", name: { ar: "قبل الكلمة", en: "Before the Word" }, about: { ar: "مهارات ما قبل الكلام", en: "Skills before talking" } },
     { id: "fluency", name: { ar: "كلام وطلاقة", en: "Speech and Fluency" }, about: { ar: "الطلاقة والتنفس", en: "Fluency and breathing" } },
